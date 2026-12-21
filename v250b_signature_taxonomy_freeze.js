@@ -19,7 +19,8 @@ const EXTRA_SIGNATURE_BASE_IDS=new Set([
   'MTB_CNS_003',
   'LAB_RUN_004',
   'RES_VAL_001',
-  'MET_FISH_001'
+  'MET_FISH_001',
+  'MTB_PROST_001' // A6.16 dot02: finished Signature case; not a Flagship designation
 ]);
 
 function baseId(id){

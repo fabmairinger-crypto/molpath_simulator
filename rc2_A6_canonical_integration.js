@@ -81,7 +81,7 @@ const checks={
   v15Method91:countKeys(V15_METHOD_RULE_MAP)===91,
   courses5:COURSES_V16.length===5,
   courseCases23:courseIds.size===23,
-  signature30BeforeFinalFreeze:signatureCount===30,
+  signature31BeforeFinalFreeze:signatureCount===31,
   z12WriterDisabled:z12WriterDisabled,
   z12LegacyTableRemoved:(typeof V240Z12_META==='undefined'),
   methodFocusCanonical:!!(root.MolPathMethodFocusRegistry&&root.MolPathCanonicalMethodFocusA5&&eq(root.MolPathMethodFocusRegistry.registry,root.MolPathCanonicalMethodFocusA5.registry)),
