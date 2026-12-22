@@ -1,0 +1,10 @@
+MOLPATH RC2 A6.16 – dot41 – MTB_NSCLC_004
+Basis: dot40; Git-main index.html Blob 27a9a3e5bf1e1e7b9264091dcd03cc619c265752.
+
+Installation: ZIP entpacken; index.html, mtb_nsclc_004_a616.js und assets/mtb_nsclc_004/ in den bestehenden Simulator kopieren bzw. mit Git Upload files hochladen. Bestehende Ordner zusammenführen, nicht löschen.
+
+10 freigegebene synthetische Lehrassets: Auftrag, CT, externer DNA-Vorbefund, HE/TTF-1/p40, Materialprüfung, eigener NGS-Befund, PD-L1-IHC, TMB, CD8-IHC und integrierter MTB-Befund.
+Originalstory, Methoden, Gating, Score-Regeln, Signature-/Flagship-Filter unverändert. Eigene NGS-Analyse und PD-L1 weiterhin erforderlich; externer Vorbefund ist ausschließlich Vorinformation. Gate-Frage verrät den konkreten PD-L1-Wert nicht vor dem Lauf. Technische Auswertbarkeit und PD-L1 TPS 70 % bzw. CD8-Befund nur bei gewähltem Test. TMB nur aus geeignetem kombinierten Panel; kein numerischer Mut/Mb-Wert erfunden. Fallbezogene 9-Schnitt-Grenze beachtet; bei Überschreitung keine erfundenen Ergebnisse und Auftrag korrigierbar. Pan-Panel-TAT 9 Arbeitstage überschreitet MTB-Frist; Zwischenbefund. KRAS-G12C-Inhibitoren gemäß EU-Zulassung nach Progress unter mindestens einer vorausgegangenen Systemtherapie; keine automatische Erstlinie. Ko-Alterationen niemals binärer ICI-Ausschluss.
+
+Quellen: EMA Lumykras und Krazati (www.ema.europa.eu/en/medicines/human/EPAR/lumykras; www.ema.europa.eu/en/medicines/human/EPAR/krazati); Skoulidis et al. Nature 2024, doi:10.1038/s41586-024-07943-7.
+QA: tatsächliche Skriptladereihenfolge im Node-VM (DOM-Testdouble, keine echte Browser-/Geräteprüfung). 254/254 allgemeine Prüfungen, identischer kanonischer Hash; in 12 Sprachprüfphasen 1080/1080 Fremdfall-Ansichten unverändert. 64 gezielte Befundpfade (DE, EN, RO, UK), inklusive Materialüberschreitung und veränderter Auswahl nach Lauf. Neue Befundformulierungen DE/EN, englischer Fallback für weitere Sprachversionen; Assets deutsch. Klinische Lehrillustrationen, keine echten Patientenbefunde.
