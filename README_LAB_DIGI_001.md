@@ -1,0 +1,9 @@
+# MOLPATH RC2 A6.16 · dot20 · LAB_DIGI_001
+Über dot19 einspielen. ZIP entpacken; Inhalt (index.html, lab_digi_001_a616.js, assets/) auf Ebene der bisherigen index.html zusammenführen. **assets nicht ersetzen**, sondern zusammenführen. Keine Änderungen anderer Fälle.
+
+Geprüfte Ausgangsbasis: dot19 index.html Git-Blob f9118133f93621061c202756a01c983778d52ba6 (identisch mit Git main). Die index.html enthält nur den zusätzlichen Verweis auf die fallspezifische Datei, vor dem Signature Taxonomy Freeze.
+
+- Fünf synthetische WSI-/Mikroskopie-Belege. Alle Ansichten sind aus demselben KI-generierten synthetischen HE-Ausschnitt mit registrierten simulierten Zoom- und Fokusansichten gerendert; keine realen Patientendaten oder diagnostisch kalibrierte Mikroskopie. Der Rescan-Vergleich steht direkt vor der dritten Reasoning-Frage. Glasvergleich und korrigierte Schätzung folgen erst in der Ursachenanalyse.
+- Fachliche Präzisierung: 35 % vorläufige unzuverlässige WSI-Schätzung, ca. 15 % direkte Glasbeurteilung (originale Falldaten, keine Bildquantifizierung). Die Eignung des konkreten Extraktionsmaterials separat anhand des lokal validierten Assays, Sensitivität und Fragestellung beurteilen; keine universelle Tumorzellgrenze. Schematische Markierung und Rückverfolgung.
+- Originale Fragen, Auswahl-IDs, richtige Antworten, CAPA-Pflichtfelder, Punkte, Klassifikation und Fallablauf unverändert. Deutschsprachige Belege, DE/EN-Textkorrekturen mit englischem Fallback.
+- Runtime-QA: 254/254 sowohl Basis als auch Kandidat. Kanonischer Hash identisch; 1080 übrige Fallpräsentationen identisch. 32 gezielte Pfade DE/EN/RO/UK in vier Modi (optimal/fehlerhaft) je Basis und Kandidat: identische Scores und Gate-Bewertung; Rescan unmittelbar vor Frage 3 geprüft, später Glasansicht, alle Belege vorhanden. dot17/dot18/dot19-Startabläufe erneut geprüft. DOM-Testdouble, kein visueller Browsertest.
