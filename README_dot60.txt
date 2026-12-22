@@ -1,0 +1,6 @@
+MOLPATH RC2 A6.16 dot60 – MTB_INV_001 (Fall 58 von 61)
+Basis: Git main index.html Blob e57599ed4ce4fec2380e6b49664f711589088efc (dot59).
+ZIP entpacken und relative Pfade beibehalten; wie gehabt index.html, JS und assets ins bestehende Projekt übernehmen.
+Unveränderte klinische Story: 56 J., 20-mm-pT1-Sigmakarzinom, en-bloc-Resektion, histologisch tumorfreie Ränder (R0), high-grade budding, fokale LVI, keine schlechte Differenzierung. ITBCC-Definition und Bd3 standardisiert, ohne fiktive exakte Budzahl, Submukosainvasionstiefe oder Randbreite. Nodalstatus nicht beurteilbar (pNX). HE-Reevaluation optimale Anforderung; EMT-IHC optional und nur bei tatsächlicher Auswahl ein eigener Befund. Keine NGS-Pseudopräzision. Klinische Hochrisikokonstellation bereits aus dem Vorbefund relevant; Staging und onkologische Nachresektion im Board diskutieren.
+9 freigegebene synthetische Lehrassets. Andere Fälle und Signature/Flagship unverändert.
+QA: Node VM mit echten geordneten JS-Quellen und DOM-Testdouble, kein visueller Browser-Test. 254/254 Standardprüfungen, 380 fallbezogene Assertions (DE/EN/RO/UK), 1080/1080 andere Display-Datensätze unverändert, kanonischer Hash identisch. HE allein 100% bei korrekten Reasoning-/MTB-Antworten. ZIP und SHA256 geprüft.
