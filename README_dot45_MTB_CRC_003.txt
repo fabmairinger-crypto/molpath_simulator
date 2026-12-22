@@ -1,0 +1,10 @@
+MOLPATH RC2 A6.16 – dot45 – MTB_CRC_003
+Basis: dot44; Git-main index.html Blob 9ee8c13c2031500c6ab462163fc4fd30dcc2d7dd.
+
+Installation: ZIP entpacken; index.html, mtb_crc_003_a616.js und assets/mtb_crc_003/ in den bestehenden Simulator kopieren bzw. mit Git Upload files hochladen. Bestehende Ordner zusammenführen, nicht löschen.
+
+9 freigegebene synthetische Lehrassets: Auftrag, CT, HE/CDX2/SATB2, BRAF-Schnelltest-Vorbefund, Materialprüfung, RAS, MMR-IHC, MSI und integrierter MTB-Befund.
+Originalstory, Methodenchoices und Bewertungsformel erhalten. BRAF-Schnelltest bereits als Vorbefund verfügbar, eigene Bestätigung nur nach tatsächlichem BRAF-fähigem Assay. RAS, MMR-IHC und MSI separat ausgegeben; Colon-DNA-NGS ist nicht als MSI-fähig dokumentiert und erfüllt nicht automatisch die MSI-Gruppe. Pan-Panel enthält MSI; mit MMR-IHC 12 statt 10 verfügbarer Schnitte, daher keine erfundenen Befunde. Ausreichende fokussierte Kombination 9 Schnitte; Colon-Panel plus MMR/MSI 10. MLH1-Methylierung ohne belegten entsprechenden Ausfall kein sinnvoller Reflex, kein fiktiver Methylierungswert. Aktuelle EU-Zulassung Encorafenib + Cetuximab + FOLFOX Erstlinie, Encorafenib + Cetuximab nach vorausgegangener systemischer Therapie. Kein Melanom-Schema und keine automatische MSI-H-Aussage aus BRAF.
+
+Quellen: EMA Braftovi (www.ema.europa.eu/en/medicines/human/EPAR/braftovi), BREAKWATER doi:10.1056/NEJMoa2501912.
+QA: tatsächliche Skriptladereihenfolge im Node-VM (DOM-Testdouble, keine echte Browser-/Geräteprüfung). 254/254 allgemeine Prüfungen, identischer kanonischer Hash; in 12 Sprachprüfphasen 1080/1080 Fremdfall-Ansichten unverändert. 160 gezielte Befundpfade (DE, EN, RO, UK; sämtliche Kombinationen der fünf zentralen Methoden + 8 weitere Reflex-/Wiederholungs-/Materialpfade je Sprache), einschließlich Materialüberschreitung und veränderter Auswahl nach Lauf. Neue Befundformulierungen DE/EN, englischer Fallback für weitere Sprachversionen; Assets deutsch. Klinische Lehrillustrationen, keine echten Patientenbefunde.
