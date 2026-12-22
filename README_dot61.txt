@@ -1,0 +1,6 @@
+MOLPATH RC2 A6.16 dot61 – MET_PCR_001 (Fall 59 von 61)
+Basis: Git main index.html Blob f020bdd8279cdf5078c1aefe60bff95c0c387478 (dot60).
+ZIP entpacken und relative Pfade beibehalten; wie gehabt index.html, JS und assets ins bestehende Projekt übernehmen.
+Unveränderte klinische Story: 52 J., NPM1-mutierte AML nach Konsolidierung, morphologische Remission <5 % Blasten, diagnostisches myeloisches NGS ohne pathogenen Call oberhalb Reporting-Grenzen. Validierte zielgerichtete NPM1-MRD-Untersuchung am Knochenmark reproduzierbar niedrig positiv, nur nach tatsächlicher Anforderung. Generisches PAN-Panel generiert keine neue MRD- oder myeloische NGS-Negativität. Keine fiktive Ratio, Cq, LoD, formale MRD-LL-Kategorie oder Transplantationsindikation ohne klinischen Verlauf. PCR-Ansicht als qualitative Illustration gekennzeichnet.
+8 freigegebene synthetische Lehrassets. Andere Fälle und Signature/Flagship unverändert.
+QA: Node VM mit echten geordneten JS-Quellen und DOM-Testdouble, kein visueller Browser-Test. 254/254 Standardprüfungen, 308 fallbezogene Assertions (DE/EN/RO/UK), 1080/1080 andere Display-Datensätze unverändert, kanonischer Hash identisch. Zielgerichtete NPM1-MRD allein 100% bei korrekten Reasoning-/MTB-Antworten. ZIP und SHA256 geprüft.
