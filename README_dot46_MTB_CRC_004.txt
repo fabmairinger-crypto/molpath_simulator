@@ -1,0 +1,9 @@
+MOLPATH RC2 A6.16 – dot46 – MTB_CRC_004
+Basis: dot45; Git-main index.html Blob 5b605329aef79557130479b3fd9d02c53302cd3a.
+
+Installation: ZIP entpacken; index.html, mtb_crc_004_a616.js und assets/mtb_crc_004/ in den bestehenden Simulator kopieren bzw. mit Git Upload files hochladen. Bestehende Ordner zusammenführen, nicht löschen.
+
+7 freigegebene synthetische Lehrassets: Auftrag, LIS-Blockabgleich A1/B7, Kontroll-HE A1, Archivbefund B7, Materialprüfung, gesperrtes hypothetisches NGS-Beispiel, Archivblock-Nachforderung/Zwischeninformation.
+Originalstory, Methodenchoices und Bewertungsformel erhalten. Klinischer Abschluss verlangt Kontroll-HE UND die aktive Archivblock-Nachforderung; der vorhandene Methoden-ID rebiopsy_tissue erscheint im Auftrag als Archivblock B7 nachfordern, keine implizite neue Biopsie. B7 ist verfügbar, aber nicht eingegangen; kein erfundener Biomarkerbefund. Jede prädiktive Anforderung am falschen Läsionsblock A1 ist zu stoppen und zu korrigieren. Nur bei voreilig gewähltem Colon-/Pan-NGS wird das gesperrte hypothetische Beispiel angezeigt; nie als echte Patienten-/Karzinomergebnisse. Abgeschlossene Materialklärung bedeutet nicht freigegebener molekularer Befund. MTB-Frist vier Tage vs. reguläre Nachforderungs-TAT fünf Arbeitstage: Zwischeninformation und Dokumentation.
+
+QA: tatsächliche Skriptladereihenfolge im Node-VM (DOM-Testdouble, keine echte Browser-/Geräteprüfung). 254/254 allgemeine Prüfungen, identischer kanonischer Hash; in 12 Sprachprüfphasen 1080/1080 Fremdfall-Ansichten unverändert. 152 gezielte Befundpfade (DE, EN, RO, UK; sämtliche Kombinationen der fünf zentralen Methoden + 6 weitere Fehlpfade je Sprache), einschließlich tatsächlicher Auftragsbezeichnung, aktiver Blocknachforderung, Sperrstatus, hypothetischem NGS und nachträglich veränderter Auswahl. Neue Formulierungen DE/EN, englischer Fallback für weitere Sprachversionen; Assets deutsch. Klinische Lehrillustrationen, keine echten Patientenbefunde.
