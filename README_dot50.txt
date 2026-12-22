@@ -1,0 +1,7 @@
+MOLPATH Simulator RC2 A6.16 dot50 – MTB_IO_002
+Basis dot49, index.html Git main blob 683bc83966f29cc5e566e1e582bbbbebac966afe.
+Installation: ZIP entpacken; Inhalt (index.html, mtb_io_002_a616.js, assets/mtb_io_002/) über aktuellen Simulator kopieren. Frühere Patches nicht entfernen.
+11 freigegebene synthetische Bilddateien (10 Assetgruppen; CD8 und Stroma getrennt), responsive Darstellung. Originalfall und kanonische Daten erhalten. PD-L1-Vorbefund bleibt separat; MMR-IHC, MSI und TMB nur nach passender eigener Untersuchung. Bereits vorhandener validierter TMB-Datensatz aus M4 als genehmigte Präzisierung. Lehrfallpaket: MMR oder MSI, TMB, CD8-/TME-Kontext; klinisch TME-IHC explorativ, nicht obligatorisch. FAP/alpha-SMA nur nach Stroma-IHC. Vollständiges integriertes statisches Bild nur bei MMR und MSI und TMB plus räumlicher IHC. Zehn verfügbare Schnitte. EU-/US-Indikationskontext einschließlich FDA TMB-H >=13 Mut/Mb seit Oktober 2026 aktualisiert; keine pauschale Therapieentscheidung aus PD-L1 oder TME.
+QA: JavaScript-Syntax; Node-VM/DOM-Testdouble 254/254 allgemeine Tests; 524 spezifische Methodenpfade in DE/EN/RO/UK; kanonischer SHA-256 unverändert; 1080/1080 Display-Datensätze der anderen 90 Fälle über 12 Sprachphasen unverändert. Kein reales Browser-/Gerätetest.
+EMA: https://www.ema.europa.eu/en/medicines/human/EPAR/keytruda
+FDA: https://www.fda.gov/drugs/cancer-approvals/fda-grants-traditional-approval-pembrolizumab-or-pembrolizumab-and-berahyaluronidase-alfa-pmph
