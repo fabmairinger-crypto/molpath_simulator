@@ -392,7 +392,7 @@ const entries=[
   ["Wie soll das Labor die beiden Aufträge bearbeiten?","How should the laboratory handle the two requests?"],
   ["Zunächst sechs Schnitte an die Studie abgeben; der Rest reicht vielleicht für die Diagnostik.","First give six sections to the study; the remainder might suffice for diagnostics."],
   ["Klinische Diagnostik und notwendige Reserve sichern; Studie zunächst zurückstellen und Materialentscheidung dokumentieren.","Secure clinical diagnostics and the necessary reserve; defer the study initially and document the material decision."],
-  ["Wegen der Studie auf ein schmaleres DNA-Panel ohne RNA verzichten.","Because of the study, forgo a narrower DNA panel without RNA."],
+  ["Wegen der Studie auf ein schmaleres DNA-Panel ohne RNA ausweichen.","Switch to a narrower DNA panel without RNA because of the study."],
   ["A2 unabhängig vom Tumoranteil ausschließlich für die Routinediagnostik einsetzen.","Use only A2 for routine diagnostics regardless of tumour fraction."],
   ["Studienteilnahme ersetzt nicht die Prüfung der diagnostischen Materialeignung. Routine und Reserve werden priorisiert; die Studienseite wird über die Zurückstellung informiert.","Study participation does not replace assessment of diagnostic material suitability. Routine diagnostics and reserve take priority; the study team is informed about the deferral."],
   ["Molekulare Tumorprofilierung","Molecular tumour profiling"],
@@ -1780,6 +1780,11 @@ function display(source){
  // Exact, anchored patterns only; preserve every numeric value and specimen ID.
  return source
   .replace(/^Karte (\d+) \/ (\d+)$/,'Card $1 / $2')
+  .replace(/^(\d+(?:[.,]\d+)?% \([\d.,]+\/\d+\)\.) Die zentrale Fragestellung wurde sicher erkannt\.$/,'$1 The central question was correctly identified.')
+  .replace(/^Keine aktiven Score-Caps\. Kritische Punkte:/,'No active score caps. Critical points:')
+  .replace(/^Ausgewählt:/,'Selected:')
+  .replace(/^Exzellent\. Score ([\d.,]+) %\. Optimale Lösung: DNA-Treiberdiagnostik, RNA-Fusionsdiagnostik und PD-L1 materialschonend primär anfordern\.$/,'Excellent. Score $1%. Optimal approach: initially order DNA driver testing, RNA fusion testing and PD-L1, preserving tissue.')
+  .replace(/^Sehr gut: Mehrphasenlogik, Bestätigung und MTB-Kommunikation wurden sauber abgebildet\. Score ([\d.,]+) %\./,'Very good: the multi-phase workflow, confirmation and MTB communication were accurately represented. Score $1%.')
   .replace(/^Gesamtscore: (\d+(?:[.,]\d+)?%)/,'Overall score: $1')
   .replace(/^(\d+) von (\d+) Gates abgeschlossen$/,'$1 of $2 gates completed')
   .replace(/^([\d.,]+) \/ ([\d.,]+) Rohpunkte im Gesamtfall$/,'$1 / $2 raw points for the whole case')
@@ -1787,14 +1792,15 @@ function display(source){
   .replace(/^Vorbefund A2 · getrennte Probe:/,'Previous result A2 · separate specimen:')
   .replace(/^Weitere angeforderte Untersuchungen ohne fallrelevanten Zusatzbefund:/,'Additional tests ordered without relevant additional findings for this case:');
 }
-function translateSegment(token){
+function translateSegment(token,translate=display){
  const raw=decode(token),lead=raw.match(/^\s*/)?.[0]||'',tail=raw.match(/\s*$/)?.[0]||'',trim=raw.trim();
  if(!trim)return token;
- const translated=display(trim);
+ const translated=translate(trim);
  return translated===trim?token:esc(lead+translated+tail);
 }
-function html(source){
- if(!active()||typeof source!=='string')return source;
+function html(source,translator){
+ if((!active()&&typeof translator!=='function')||typeof source!=='string')return source;
+ const translate=typeof translator==='function'?translator:display;
  let blocked='';
  // A tag token accepts quoted attribute values containing >. Only visible
  // text and explicitly listed accessibility/title attributes are changed.
@@ -1805,10 +1811,10 @@ function html(source){
    if(blocked){if(tag?.[1]&&name===blocked)blocked='';return token;}
    if(name&&['script','style','textarea','pre','code','noscript'].includes(name)&&!tag[1]){blocked=name;return token;}
    return token.replace(/(\s(?:title|aria-label|alt|placeholder|data-asset-title)\s*=\s*)(["'])(.*?)\2/g,(m,p,q,value)=>{
-     const decoded=decode(value),translated=display(decoded);return translated===decoded?m:p+q+esc(translated)+q;
+     const decoded=decode(value),translated=translate(decoded);return translated===decoded?m:p+q+esc(translated)+q;
    });
   }
-  return blocked?token:translateSegment(token);
+  return blocked?token:translateSegment(token,translate);
  });
 }
 root.MolPathEnglish74=Object.freeze({version:'dot74a',count:entries.length,display,html});

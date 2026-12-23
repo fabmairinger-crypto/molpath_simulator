@@ -5341,7 +5341,7 @@
     ["t_55862a974b2e04f430a2","Bei ersetzbarer Probe korrekt beschriftete Neuentnahme anfordern.",["deep"],1,["deep:LAB_PRE_001_v1_3/expected_path/2"],{}],
     ["t_5594962ceb3349eebb17","Outcome: Ansprechen/PFS",["deep","rendered"],2,["deep:RES_OMICS_001_v1_0/reasoning_gate_upgrade/omics_pico/options/outcome/label","render:RES_OMICS_001_v1_0/reasoning"],{}],
     ["t_55968c154e6b87afd2d2","Richtig: Die Limitation muss klinisch priorisiert werden.",["case"],1,["case:LAB_POST_005_v1_3/root_cause_options/clinical_relevance/feedback"],{}],
-    ["t_559b74f95224ef41b471","Wegen der Studie auf ein schmaleres DNA-Panel ohne RNA verzichten.",["expert","rendered"],2,["flagship_runtime_dot70.js:g1/option/2","render:MTB_COMPLEX_CHOL_001_v1_0/g1"],{}],
+    ["t_5cb1d78e041a566b24d6","Wegen der Studie auf ein schmaleres DNA-Panel ohne RNA ausweichen.",["expert","rendered"],2,["flagship_runtime_dot70.js:g1/option/2","render:MTB_COMPLEX_CHOL_001_v1_0/g1"],{"en":["Switch to a narrower DNA panel without RNA because of the study."]}],
     ["t_559e22cc709795067c5d","Mikrobiomstudie verfügbar",["deep"],1,["deep:MTB_IO_005_v1_3/followup_logic/2/trigger"],{}],
     ["t_559f73bdd6fab8c052d7","MSI-H und MLH1/PMS2-Verlust: Endometriumkarzinom zwischen Immuntherapie und Lynch-Abklärung",["case","deep","rendered"],3,["case:MTB_IO_004_v1_3/deep_dive_title","deep:MTB_IO_004_v1_3/title","render:MTB_IO_004_v1_3/intake"],{}],
     ["t_55a5fda7076c576fd780","Ein analytisch ungültiger RNA-Teil liefert keinen negativen Fusionsbefund; der unabhängig valide DNA-Teil darf als Teilbefund freigegeben werden.",["expert","rendered"],2,["flagship_runtime_dot70.js:g2/feedback","render:MTB_COMPLEX_CHOL_001_v1_0/audit"],{}],
