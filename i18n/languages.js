@@ -74,7 +74,7 @@ window.MolPathLocaleRegistry=Object.freeze({register,has:hasLocale,get:locale,na
 function bootstrapRegisteredLocales(){
   const current=document.currentScript;
   const base=(current&&current.src)?current.src.replace(/languages\.js(?:\?.*)?$/,''): 'i18n/';
-  const scripts=[base+'catalog_dot73.js',...list().map(def=>base+def.file),base+'en_dot74.js',base+'en_dot74b.js',base+'en_dot74c.js',base+'en_dot74d.js',base+'en_dot74e.js',base+'en_dot74f.js',base+'en_dot74g.js',base+'en_dot74h.js',base+'en_dot74i.js',base+'en_dot74j.js',base+'en_dot74k.js',base+'en_dot74l.js',base+'en_dot74m.js',base+'en_dot74n.js',base+'core.js',base+'qa.js'];
+  const scripts=[base+'catalog_dot73.js',...list().map(def=>base+def.file),base+'en_dot74.js',base+'en_dot74b.js',base+'en_dot74c.js',base+'en_dot74d.js',base+'en_dot74e.js',base+'en_dot74f.js',base+'en_dot74g.js',base+'en_dot74h.js',base+'en_dot74i.js',base+'en_dot74j.js',base+'en_dot74k.js',base+'en_dot74l.js',base+'en_dot74m.js',base+'en_dot74n.js',base+'ro_dot75a.js',base+'core.js',base+'qa.js'];
   const rtlHref=base+'rtl.css';
   const needsRtl=list().some(def=>def.dir==='rtl');
   if(document.readyState==='loading'){

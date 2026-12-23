@@ -52,6 +52,7 @@ function tr(s,lang,node){
   if(lang===languageRegistry.source)return s;
   const localized=window.MolPathTextCatalog73?.resolveSource(s,lang);
   if(localized!==undefined)return localized;
+  if(lang==='ro'){const value=window.MolPathRomanian75?.display(s);if(value!==undefined&&value!==s)return value;}
   const d=DICT[lang]||{};
   let legacyValue;
   try{
