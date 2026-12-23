@@ -43,7 +43,7 @@ const full=n=>fraction(byId[qid(n)])===1,allGates=()=>pages.filter(p=>p.type==='
 const priorOK=()=>qs.filter(q=>committed(q.id)).every(q=>fraction(q)===1);
 const current=()=>pages.find(p=>p.key===state.step)||pages[0];
 function gateScore(){const details=qs.map(q=>({id:q.id,prompt:de()?q.p:q.en.p,score:fraction(q),multi:!!q.multi,answers:picked(q.id),correct:correct(q)}));const got=details.reduce((a,x)=>a+x.score,0);return {pct:got/qs.length,got,max:qs.length,details}};
-function score(){
+function scoreLegacy72(){
  const f=n=>fraction(byId[qid(n)]),mean=ns=>ns.reduce((s,n)=>s+f(n),0)/ns.length;
  let s={question:Math.round(35*mean([1,2,5,11])),hypothesis:Math.round(40*mean([2,3,4,6])),design:Math.round(40*mean([1,3,7,8,9,10])),analysis:Math.round(35*mean([5,6,7,11,12])),translation:Math.round(30*mean([8,9,10,12]))};
  let got=Object.values(s).reduce((a,b)=>a+b,0),pre=Math.round(got/180*100),errors=[];
@@ -61,6 +61,7 @@ function score(){
  const status=state.finalized?(pct>=70?'passed':pct>=55?'borderline':'critical_fail'):'incomplete';
  return {s,got:Math.round(pct*180/100),max:180,pct,labels:{question:'Clinical question',hypothesis:'Hypothesis / PICO',design:'Study design',analysis:'Analysis plan',translation:'Translation / validation'},preCapPct:pre,capInfo:{active:errors.length>0,preCapPct:pre,strictestCap:strict,additionalPenalty:pen,finalPct:pct,errors,status}};
 }
+function score(){if(!window.MolPathScore72)return scoreLegacy72();const oldScore=scoreLegacy72(),cats=['question','design','analysis','translation'];return window.MolPathScore72.staged(ID.replace(/_v\d.*$/,''),qs.map(q=>{let r=pages.find(p=>p.qs?.some(x=>x.id===q.id))?.r||0;return {id:q.id,type:'gate',category:cats[r]||cats[0],fraction:fraction(q),committed:committed(q.id),round:r,label:question(q).prompt}}),oldScore.capInfo.errors,!!state.finalized);}
 const originalSteps=currentSteps, originalGoto=gotoStep, originalRenderSteps=renderSteps, originalRenderContent=renderContent;
 const originalQs=v15GateQuestions, originalSubmitted=v15GateSubmitted, originalGateScore=v15GateScore, originalTotal=totalScore, originalCrit=criticalFindings;
 currentSteps=function(){if(!active())return originalSteps.apply(this,arguments);return pages.map((p,i)=>[p.key,tr(R[p.r].title.split(' · ')[1],titleEN[p.r])+' '+(i+1)]);};

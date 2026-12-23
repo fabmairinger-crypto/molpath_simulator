@@ -3584,10 +3584,10 @@ v16ExportCourseProgress=function(){
 v16RecordIfComplete=function(){
   if(!v16CourseIsActive() || !caseIsComplete())return;
   const course=v16Course(); if(!(course.cases||[]).includes(activeCase.id))return;
-  const sc=totalScore(); const key=course.id+'|'+activeCase.id+'|'+sc.pct+'|'+caseIsComplete()+'|v18b';
+  const sc=totalScore(); if(sc.version==='unavailable')return; const key=course.id+'|'+activeCase.id+'|'+sc.pct+'|'+caseIsComplete()+'|v18b';
   if(key===v16LastRecordedKey)return;
   const p=v16Progress(); p[course.id]=p[course.id]||{};
-  p[course.id][activeCase.id]={case_id:activeCase.id, title:activeCase.short||activeCase.title, score_pct:sc.pct, score_got:sc.got, score_max:sc.max, status:sc.capInfo?.status || (sc.pct>=70?'passed':sc.pct>=55?'borderline':'incomplete'), ui_mode:uiMode, ui_mode_label:modeMeta().label, completed_at:new Date().toISOString(), critical_findings:criticalFindings(), cap_info:sc.capInfo||null, domain:activeCase.mode, difficulty:v15Meta(activeCase).difficulty||activeCase.difficulty, length_class:v15Meta(activeCase).length_class||activeCase.estimated_time_min, domain_scores:v18bDomainSnapshot(sc), version:V18B_VERSION};
+  p[course.id][activeCase.id]={case_id:activeCase.id, title:activeCase.short||activeCase.title, score_pct:sc.pct, score_got:sc.got, score_max:sc.max, status:sc.capInfo?.status || (sc.pct>=70?'passed':sc.pct>=55?'borderline':'incomplete'), ui_mode:uiMode, ui_mode_label:modeMeta().label, completed_at:new Date().toISOString(), critical_findings:criticalFindings(), cap_info:sc.capInfo||null, domain:activeCase.mode, difficulty:v15Meta(activeCase).difficulty||activeCase.difficulty, length_class:v15Meta(activeCase).length_class||activeCase.estimated_time_min, domain_scores:v18bDomainSnapshot(sc), scoring_version:sc.version||"legacy", version:V18B_VERSION};
   v16SaveProgress(p); v16LastRecordedKey=key;
 }
 v16RenderCoursePanel=function(){
@@ -6335,5 +6335,6 @@ try{console.log('[MolPath '+V240Z12_VERSION+'] case metadata recalibration loade
 <script src="flagship_runtime_dot68.js"></script>
 <script src="flagship_runtime_dot69.js"></script>
 <script src="flagship_runtime_dot70.js"></script>
+<script src="molpath_scoring_dot72.js"></script>
 <script src="v250b_signature_taxonomy_freeze.js"></script>
 </body></html>
