@@ -1,0 +1,7 @@
+Node VM / DOM test double – no real visual browser assertion.
+Baseline dot63: 254/254.
+Candidate dot64: 254/254 (all 91 case entry points, 12 language phases, canonical data, metadata, taxonomy, hybrid report paths).
+Canonical hash: fadce9004be5fa0324e560678763d8434e0670d34f82e9b5ac213b7dc58f02b0 unchanged.
+1092/1092 detached semantic display records identical.
+42/42 patient-case routes: 41 expected complete and OVAR001 expected phase1_artifact; original two-stage OVAR workflow separately traversed to final MTB. No missing methods on expected paths. 118/118 targeted physical workflow assertions including four languages, one physical panel/one resource calculation, IHC quick selection and partial MMR, disabled completed selections, explicit repeat, new sample chronology, correct EWSR1 and MGMT result guards, no fabricated MET FISH confirmation, prior-only Multiomics, after-report VUS review, technical follow-up, and OVAR second-round gating. Legacy score comparison for equivalent expected physical paths showed two limited changes: IO001 budget adjustment (93 → 100) and CNS001 reduced duplicate panel/marker resource use (97 → 98); other scores unchanged in compared paths. General scoring redesign intentionally not performed.
+No real browser/visual/device assertion; user test requested.
