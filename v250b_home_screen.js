@@ -4,7 +4,7 @@
    asset modal, i18n core behavior, or startup patch execution. Home copy is read from the central locale namespace. */
 (function(){
 'use strict';
-const VERSION=(window.MolPathVersion&&window.MolPathVersion.app)||'v2.6.0-rc1';
+const VERSION=(window.MolPathVersion&&window.MolPathVersion.app)||'v2.6.0-rc2';
 const FOM=Object.freeze({
   version:(window.MolPathVersion&&window.MolPathVersion.fom)||'0.6',
   pdf:(window.MolPathVersion&&window.MolPathVersion.fomPdf)||'docs/fom/MolPath_Flight_Operations_Manual_v0.6.pdf',
@@ -19,6 +19,9 @@ let entered=false;
 let lastFocus=null;
 let manualPage=1;
 let manualZoom=1;
+let tutorialLayer=null;
+let tutorialFrame=null;
+let tutorialFocus=null;
 
 function homeNamespace(code){
   try{
@@ -37,7 +40,7 @@ function baseCopy(){return homeNamespace('de');}
 function tx(){return homeNamespace(lang());}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function appStats(){
-  let caseCount='91', langCount='8';
+  let caseCount='96', langCount='11';
   try{if(Array.isArray(window.cases))caseCount=String(window.cases.length);else if(typeof cases!=='undefined'&&Array.isArray(cases))caseCount=String(cases.length);}catch(_){}
   try{if(window.MolPathLanguageRegistry)langCount=String(window.MolPathLanguageRegistry.codes().length);}catch(_){}
   return {caseCount,langCount};
@@ -62,7 +65,7 @@ function addStyles(){
 #${ROOT_ID} .mph-logo-zone{display:grid;place-items:center;min-height:240px;position:relative}#${ROOT_ID} .mph-logo-zone:before,#${ROOT_ID} .mph-logo-zone:after{content:'';position:absolute;border-radius:50%;border:1px solid rgba(27,122,162,.12)}#${ROOT_ID} .mph-logo-zone:before{width:92%;aspect-ratio:1/1}#${ROOT_ID} .mph-logo-zone:after{width:72%;aspect-ratio:1/1;border-color:rgba(15,118,110,.13)}#${ROOT_ID} .mph-logo{position:relative;z-index:1;width:min(72%,245px);height:auto;object-fit:contain;border-radius:50%;filter:drop-shadow(0 22px 38px rgba(15,76,117,.19))}
 #${ROOT_ID} .mph-stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}#${ROOT_ID} .mph-stat{display:inline-flex;align-items:center;gap:7px;border:1px solid #d6e3ed;background:#f8fbfd;border-radius:999px;padding:7px 11px;color:#475467;font-size:.76rem;font-weight:850}#${ROOT_ID} .mph-stat b{color:#0f4c75}
 #${ROOT_ID} .mph-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}#${ROOT_ID} .mph-card{appearance:none;text-align:left;border:1px solid #d5e2ec;border-radius:20px;background:rgba(255,255,255,.88);padding:20px;min-height:164px;color:#0b1b34;cursor:pointer;box-shadow:0 10px 28px rgba(15,35,55,.055);transition:.16s ease}#${ROOT_ID} .mph-card:hover{border-color:#97c5d9;transform:translateY(-2px);box-shadow:0 15px 34px rgba(15,35,55,.09)}#${ROOT_ID} .mph-card-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:#eef7fb;color:#0f4c75;font-size:1.25rem;margin-bottom:14px}#${ROOT_ID} .mph-card strong{display:block;color:#0f4c75;font-size:1rem;margin-bottom:6px}#${ROOT_ID} .mph-card span{display:block;color:#667085;font-size:.84rem;line-height:1.45}
-#${ROOT_ID} .mph-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#667085;font-size:.74rem;padding:0 4px}#${ROOT_ID} .mph-version{font-weight:850;color:#526276}
+#${ROOT_ID} .mph-interactive-tutorial{position:fixed;inset:0;z-index:12;background:#eef6fb;overflow:hidden}#${ROOT_ID} .mph-interactive-tutorial iframe{display:block;width:100%;height:100%;border:0;background:#eef6fb}#${ROOT_ID} .mph-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#667085;font-size:.74rem;padding:0 4px}#${ROOT_ID} .mph-version{font-weight:850;color:#526276}
 #${ROOT_ID} .mph-dialog-layer{position:fixed;inset:0;z-index:2;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(5,15,28,.58);backdrop-filter:blur(7px)}#${ROOT_ID} .mph-dialog-layer.open{display:flex}#${ROOT_ID} .mph-dialog{width:min(900px,100%);max-height:min(86dvh,850px);overflow:auto;background:#fff;border:1px solid #d5e2ec;border-radius:22px;box-shadow:0 30px 90px rgba(5,15,28,.28)}#${ROOT_ID} .mph-dialog-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;background:rgba(255,255,255,.96);border-bottom:1px solid #e0e9f0;backdrop-filter:blur(10px)}#${ROOT_ID} .mph-dialog-head h2{all:unset;color:#0f4c75;font-size:1.14rem;font-weight:900}#${ROOT_ID} .mph-x{display:grid;place-items:center;width:40px;height:40px;border:1px solid #d4e1eb;border-radius:11px;background:#fff;color:#0b1b34;font-size:1.35rem;font-weight:900;cursor:pointer}#${ROOT_ID} .mph-dialog-body{padding:20px}#${ROOT_ID} .mph-dialog-body>p:first-child{margin-top:0;color:#667085}
 #${ROOT_ID} .mph-guide{display:grid;gap:10px}#${ROOT_ID} .mph-guide-row{display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px;align-items:start;border:1px solid #e0e9f0;border-radius:15px;padding:13px;background:#fbfdfe}#${ROOT_ID} .mph-num{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#0f4c75;color:#fff;font-weight:900}#${ROOT_ID} .mph-guide-row b{display:block;color:#0f4c75;margin-bottom:3px}#${ROOT_ID} .mph-guide-row div div{color:#667085;font-size:.86rem;line-height:1.45}
 #${ROOT_ID} .mph-mode-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}#${ROOT_ID} .mph-mode{border:1px solid #dce7ef;border-radius:17px;padding:17px;background:#fbfdff}#${ROOT_ID} .mph-mode-tag{display:inline-flex;border-radius:999px;padding:5px 9px;background:#e8f3ff;color:#0f4c75;font-size:.75rem;font-weight:900;margin-bottom:10px}#${ROOT_ID} .mph-mode:nth-child(2) .mph-mode-tag{background:#ecfdf3;color:#067647}#${ROOT_ID} .mph-mode:nth-child(3) .mph-mode-tag{background:#fff4e6;color:#b54708}#${ROOT_ID} .mph-mode b{display:block;margin-bottom:6px;color:#0b1b34}#${ROOT_ID} .mph-mode p{margin:0;color:#667085;font-size:.84rem;line-height:1.5}
@@ -100,16 +103,16 @@ function homeMarkup(){const t=tx(),st=appStats();return `
     </div>
     <div class="mph-logo-zone"><img class="mph-logo" src="${logo()}" alt="Institut für Pathologie Bochum"></div>
   </section>
+  <section class="mph-grid" aria-label="${esc(t.help)}">
+    <button class="mph-card" type="button" data-action="how"><span class="mph-card-icon">◎</span><strong>${esc(t.howTitle)}</strong><span>${esc(t.howText)}</span></button>
+    <button class="mph-card" type="button" data-action="tutorial"><span class="mph-card-icon">➜</span><strong>${esc(t.tutorialTitle)}</strong><span>${esc(lang()==='de'?'Interaktiv: Fälle finden, bearbeiten und Kurse absolvieren.':lang()==='en'?'Interactive: find cases, work through a case and start a course.':t.tutorialText)}</span></button>
+    <button class="mph-card" type="button" data-action="modes"><span class="mph-card-icon">⌬</span><strong>${esc(t.modesTitle)}</strong><span>${esc(t.modesText)}</span></button>
+    <button class="mph-card" type="button" data-action="news"><span class="mph-card-icon">✦</span><strong>${esc(t.newsTitle)}</strong><span>${esc(t.newsText)}</span></button>
+  </section>
   <section class="mph-manual-card" aria-label="${esc(t.manualTitle||baseCopy().manualTitle||'Flight Operations Manual')}">
     <div class="mph-manual-icon">FOM</div>
     <div class="mph-manual-copy"><div class="mph-manual-kicker">${esc(t.manualKicker||baseCopy().manualKicker||'Complete operational reference')} · v${esc(FOM.version)}</div><strong>${esc(t.manualTitle||baseCopy().manualTitle||'Flight Operations Manual')}</strong><span>${esc(t.manualText||baseCopy().manualText||'Complete cockpit handbook and operational reference.')}</span></div>
     <div class="mph-manual-actions"><button class="mph-btn primary" type="button" data-action="manual-open">${esc(t.manualOpen||baseCopy().manualOpen||'Open manual')}</button><button class="mph-btn" type="button" data-action="manual-download">${esc(t.manualDownload||baseCopy().manualDownload||'Download PDF')}</button></div>
-  </section>
-  <section class="mph-grid" aria-label="${esc(t.help)}">
-    <button class="mph-card" type="button" data-action="how"><span class="mph-card-icon">◎</span><strong>${esc(t.howTitle)}</strong><span>${esc(t.howText)}</span></button>
-    <button class="mph-card" type="button" data-action="tutorial"><span class="mph-card-icon">➜</span><strong>${esc(t.tutorialTitle)}</strong><span>${esc(t.tutorialText)}</span></button>
-    <button class="mph-card" type="button" data-action="modes"><span class="mph-card-icon">⌬</span><strong>${esc(t.modesTitle)}</strong><span>${esc(t.modesText)}</span></button>
-    <button class="mph-card" type="button" data-action="news"><span class="mph-card-icon">✦</span><strong>${esc(t.newsTitle)}</strong><span>${esc(t.newsText)}</span></button>
   </section>
   <footer class="mph-foot"><span>${esc(t.footer)}</span><span class="mph-version">${VERSION}</span></footer>
 </div>
@@ -127,8 +130,8 @@ function bind(){
   root.querySelector('.mph-dialog-layer').addEventListener('click',e=>{if(e.target.classList.contains('mph-dialog-layer'))closeDialog();});
 }
 function show(){const existed=!!root;create();if(existed&&root.hidden)refresh();closeDialog();lastFocus=document.activeElement;root.hidden=false;document.body.classList.add('mp-home-open');try{if(window.MolPathResponsiveShell)window.MolPathResponsiveShell.closeAll();}catch(_){}const b=root.querySelector('[data-action="start"]');try{b&&b.focus({preventScroll:true});}catch(_){} }
-function hide(){if(!root)return;closeManual();entered=true;root.hidden=true;document.body.classList.remove('mp-home-open');try{if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true});}catch(_){} }
-function refresh(){if(!root)return;const wasHidden=root.hidden;const hadDialog=dialog&&dialog.classList.contains('open');root.innerHTML=homeMarkup();bind();root.hidden=wasHidden;dialog=root.querySelector('.mph-dialog-layer');syncAccessButtons();if(hadDialog)closeDialog();}
+function hide(){if(!root)return;closeTutorial();closeManual();entered=true;root.hidden=true;document.body.classList.remove('mp-home-open');try{if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true});}catch(_){} }
+function refresh(){if(!root)return;closeTutorial();const wasHidden=root.hidden;const hadDialog=dialog&&dialog.classList.contains('open');root.innerHTML=homeMarkup();bind();root.hidden=wasHidden;dialog=root.querySelector('.mph-dialog-layer');syncAccessButtons();if(hadDialog)closeDialog();}
 function openDialog(title,html){create();dialog=root.querySelector('.mph-dialog-layer');root.querySelector('#mphDialogTitle').textContent=title;root.querySelector('#mphDialogBody').innerHTML=html;dialog.classList.add('open');dialog.setAttribute('aria-hidden','false');const x=dialog.querySelector('.mph-x');try{x.focus({preventScroll:true});}catch(_){} }
 function closeDialog(){if(!root)return;dialog=root.querySelector('.mph-dialog-layer');if(dialog){dialog.classList.remove('open');dialog.setAttribute('aria-hidden','true');}}
 function manualPad(n){return String(n).padStart(2,'0');}
@@ -142,9 +145,42 @@ function closeManual(){const layer=manualLayer();if(!layer)return;layer.classLis
 function downloadManual(){const a=document.createElement('a');a.href=FOM.pdf;a.download='MolPath_Flight_Operations_Manual_v'+FOM.version+'.pdf';a.style.display='none';document.body.appendChild(a);a.click();setTimeout(()=>{try{a.remove();}catch(_){}},0);}
 function openHow(){const t=tx();const items=(t.howItems||baseCopy().howItems).map(x=>`<div class="mph-guide-row"><span class="mph-num">${esc(x[0])}</span><div><b>${esc(x[1])}</b><div>${esc(x[2])}</div></div></div>`).join('');openDialog(t.howHead||baseCopy().howHead,`<p>${esc(t.howIntro||baseCopy().howIntro)}</p><div class="mph-guide">${items}</div>`);}
 function openModes(){const t=tx();const modes=t.modes||baseCopy().modes;openDialog(t.modesHead||baseCopy().modesHead,`<div class="mph-mode-grid">${modes.map(m=>`<article class="mph-mode"><span class="mph-mode-tag">${esc(m[0])}</span><b>${esc(m[1])}</b><p>${esc(m[2])}</p></article>`).join('')}</div>`);}
-function openNews(){const t=tx(), items=t.newsItems||baseCopy().newsItems;openDialog(t.newsHead||baseCopy().newsHead,`<div class="mph-news">${items.map(x=>`<div class="mph-news-item">${esc(x)}</div>`).join('')}</div><p style="margin:14px 2px 0;color:#667085;font-size:.82rem">${esc(t.newsNote||baseCopy().newsNote)}</p>`);}
+const RELEASE_NOTES={
+de:['96 vollständig ausgearbeitete Fälle · 35 Signature Cases · 6 Kurse','Neuer interaktiver klinischer Auftragsschein: kombinierte Panels, IHC-Schnellauswahl und Befundbearbeitung','Antwortoptionen werden pro Sitzung neu gemischt; Weiter wird erst nach abgeschlossenen Gates aktiviert','Expert Level: fünf realitätsnahe mehrstufige Planspiele mit MTB-, LAB- und RES-Bezug','Neues geführtes Tutorial mit sicherer Übungsumgebung (Deutsch und Englisch); neu geordnete Startseite'],
+en:['96 fully developed cases · 35 Signature Cases · 6 courses','New interactive clinical requisition: combined panels, IHC shortcuts and report review','Answer options are shuffled per session; Next unlocks after gate completion','Expert Level: five realistic multi-stage scenarios spanning MTB, LAB and RES','New guided tutorial in a safe practice environment (German and English); reordered home screen'],
+ro:['96 de cazuri dezvoltate · 35 Signature Cases · 6 cursuri','Formular clinic interactiv: paneluri combinate, selecție rapidă IHC și evaluarea rezultatelor','Ordinea răspunsurilor este amestecată la fiecare sesiune; trecerea la pasul următor după finalizarea deciziei','Expert Level: cinci scenarii realiste în mai multe etape, MTB, LAB și RES','Tutorial interactiv în mediu de exercițiu (germană și engleză); pagină de start reorganizată'],
+el:['96 ολοκληρωμένα περιστατικά · 35 Signature Cases · 6 μαθήματα','Νέο διαδραστικό κλινικό παραπεμπτικό: συνδυαστικά πάνελ, επιλογές IHC και αξιολόγηση ευρημάτων','Τυχαία σειρά απαντήσεων ανά συνεδρία· συνέχεια μετά την ολοκλήρωση της απόφασης','Expert Level: πέντε ρεαλιστικά πολυσταδιακά σενάρια MTB, LAB και RES','Νέο διαδραστικό tutorial σε ασφαλές περιβάλλον εξάσκησης (γερμανικά και αγγλικά)'],
+es:['96 casos completos · 35 Signature Cases · 6 cursos','Nueva solicitud clínica interactiva: paneles combinados, selección rápida de IHQ y revisión de informes','Orden aleatorio de las respuestas por sesión; avance tras completar cada decisión','Expert Level: cinco escenarios realistas de varias etapas de MTB, LAB y RES','Nuevo tutorial interactivo en un entorno seguro de práctica (alemán e inglés); inicio reorganizado'],
+fr:['96 cas complets · 35 Signature Cases · 6 parcours','Nouvelle demande clinique interactive : panels combinés, raccourcis IHC et revue des résultats','Ordre aléatoire des réponses par session ; progression après validation de chaque décision','Expert Level : cinq scénarios réalistes à plusieurs étapes MTB, LAB et RES','Nouveau tutoriel interactif dans un environnement sécurisé (allemand et anglais) ; accueil réorganisé'],
+ru:['96 полноценных случаев · 35 Signature Cases · 6 курсов','Новая интерактивная форма направления: комбинированные панели, быстрый выбор ИГХ и оценка заключения','Случайный порядок ответов в каждой сессии; переход после подтверждения решения','Expert Level: пять реалистичных многоэтапных сценариев MTB, LAB и RES','Новое интерактивное руководство в безопасной учебной среде (немецкий и английский)'],
+tr:['96 tamamlanmış vaka · 35 Signature Cases · 6 kurs','Yeni etkileşimli klinik istem formu: birleşik paneller, hızlı İHK seçimi ve rapor değerlendirmesi','Her oturumda yanıt sırası karıştırılır; karar tamamlandıktan sonra ilerleme','Expert Level: MTB, LAB ve RES alanlarında beş gerçekçi çok aşamalı senaryo','Güvenli alıştırma ortamında yeni etkileşimli eğitim (Almanca ve İngilizce); ana ekran düzeni yenilendi'],
+ar:['96 حالة مكتملة · 35 Signature Cases · 6 دورات','نموذج طلب سريري تفاعلي: لوحات مجمعة واختيار سريع لـ IHC ومراجعة النتائج','ترتيب عشوائي للإجابات في كل جلسة؛ الانتقال بعد إكمال القرار','Expert Level: خمسة سيناريوهات واقعية متعددة المراحل في MTB وLAB وRES','دليل تفاعلي جديد في بيئة تدريب آمنة (الألمانية والإنجليزية)'],
+fa:['۹۶ مورد کامل · ۳۵ Signature Cases · ۶ دوره','فرم درخواست بالینی تعاملی با پنل‌های ترکیبی، انتخاب سریع IHC و بررسی گزارش','ترتیب تصادفی پاسخ‌ها در هر جلسه؛ ادامه پس از تکمیل تصمیم','Expert Level: پنج سناریوی واقع‌گرایانه چندمرحله‌ای MTB، LAB و RES','راهنمای تعاملی جدید در محیط تمرینی امن (آلمانی و انگلیسی)'],
+uk:['96 повноцінних випадків · 35 Signature Cases · 6 курсів','Нова інтерактивна форма направлення: комбіновані панелі, швидкий вибір ІГХ та оцінка результатів','Випадковий порядок відповідей у кожній сесії; перехід після завершення рішення','Expert Level: п’ять реалістичних багатоетапних сценаріїв MTB, LAB і RES','Новий інтерактивний посібник у безпечному навчальному середовищі (німецька й англійська)']
+};
+function openNews(){const t=tx(), items=RELEASE_NOTES[lang()]||RELEASE_NOTES.en;openDialog(t.newsHead||baseCopy().newsHead,'<p class="mph-tut-kicker">'+esc(VERSION)+' · 23.12.2026</p><div class="mph-news">'+items.map(x=>'<div class="mph-news-item">'+esc(x)+'</div>').join('')+'</div><p style="margin:14px 2px 0;color:#667085;font-size:.82rem">'+esc(lang()==='de'?'Release Candidate: Scoring und Spracherweiterung folgen.':lang()==='en'?'Release candidate: scoring and additional languages follow.':t.newsNote||baseCopy().newsNote)+'</p>');}
 function mock(focus){return `<div class="mph-mock" data-focus="${esc(focus)}" aria-hidden="true"><div class="mph-mock-side"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="mph-mock-main"><div class="mph-mock-hero"><i></i><i></i></div><div class="mph-mock-steps"><i></i><i></i><i></i><i></i><i></i></div><div class="mph-mock-content"><i></i><i></i><i></i><i></i></div></div></div>`;}
-function openTutorial(index){const t=tx(), steps=t.tut||baseCopy().tut;index=Math.max(0,Math.min(steps.length-1,index));const s=steps[index];const nav=`<div class="mph-tut-nav">${index>0?`<button class="mph-btn" type="button" data-action="tut-back" data-step="${index}">${esc(t.back)}</button>`:''}${index<steps.length-1?`<button class="mph-btn primary" type="button" data-action="tut-next" data-step="${index}">${esc(t.next)}</button>`:`<button class="mph-btn primary" type="button" data-action="tut-done">${esc(t.done)}</button>`}</div>`;openDialog(t.tutHead||baseCopy().tutHead,`<div class="mph-tutorial"><div class="mph-tut-copy"><div class="mph-tut-kicker">${esc((t.tutLead||baseCopy().tutLead)+' · '+(index+1)+' / '+steps.length)}</div><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p>${nav}</div>${mock(s[2])}</div>`);}
+function openLegacyTutorial(index){const t=tx(), steps=t.tut||baseCopy().tut;index=Math.max(0,Math.min(steps.length-1,index));const s=steps[index];const nav=`<div class="mph-tut-nav">${index>0?`<button class="mph-btn" type="button" data-action="tut-back" data-step="${index}">${esc(t.back)}</button>`:''}${index<steps.length-1?`<button class="mph-btn primary" type="button" data-action="tut-next" data-step="${index}">${esc(t.next)}</button>`:`<button class="mph-btn primary" type="button" data-action="tut-done">${esc(t.done)}</button>`}</div>`;openDialog(t.tutHead||baseCopy().tutHead,`<div class="mph-tutorial"><div class="mph-tut-copy"><div class="mph-tut-kicker">${esc((t.tutLead||baseCopy().tutLead)+' · '+(index+1)+' / '+steps.length)}</div><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p>${nav}</div>${mock(s[2])}</div>`);}
+function closeTutorial(){
+ if(tutorialLayer){tutorialLayer.remove();tutorialLayer=null;tutorialFrame=null;}
+ try{if(tutorialFocus&&tutorialFocus.focus)tutorialFocus.focus({preventScroll:true});}catch(_){} tutorialFocus=null;
+}
+function openTutorial(index){
+ // Preserve the existing localized walkthrough for the remaining languages
+ // until the dedicated language dictionary expansion; DE/EN receive the new interactive tour.
+ if(!['de','en'].includes(lang()))return openLegacyTutorial(index||0);
+ create();closeDialog();closeManual();closeTutorial();tutorialFocus=document.activeElement;
+ tutorialLayer=document.createElement('div');tutorialLayer.className='mph-interactive-tutorial';tutorialLayer.setAttribute('role','dialog');tutorialLayer.setAttribute('aria-modal','true');tutorialLayer.setAttribute('aria-label',lang()==='de'?'Interaktives Tutorial':'Interactive tutorial');
+ tutorialFrame=document.createElement('iframe');tutorialFrame.title=lang()==='de'?'Geführtes Tutorial':'Guided tutorial';
+ tutorialFrame.setAttribute('sandbox','allow-scripts');tutorialFrame.setAttribute('src','molpath_tutorial_dot71.html?lang='+encodeURIComponent(lang()));
+ tutorialLayer.appendChild(tutorialFrame);root.appendChild(tutorialLayer);
+ try{tutorialFrame.focus();}catch(_){}
+}
+window.addEventListener('message',e=>{
+ if(!tutorialFrame||e.source!==tutorialFrame.contentWindow||!e.data||e.data.type!=='molpath-tutorial-dot71-close')return;
+ const action=e.data.action;closeTutorial();
+ if(action==='simulator'){hide();setTimeout(openLibrary,0);}
+});
 function openLibrary(){
   try{const sb=document.querySelector('.sidebar');if(matchMedia('(max-width:1400px)').matches&&window.MolPathResponsiveShell){window.MolPathResponsiveShell.closeAll();document.body.classList.add('mp21-nav-open');const search=document.getElementById('caseSearch');setTimeout(()=>{try{search&&search.focus({preventScroll:true});}catch(_){}},40);return;}const search=document.getElementById('caseSearch');if(search){search.scrollIntoView({behavior:'smooth',block:'center'});search.focus();}}catch(_){}
 }
@@ -159,7 +195,7 @@ function syncAccessButtons(){
 // IMPORTANT: no MolPathI18nAfterApply hook here.
 // The historical runtime invokes i18n repeatedly during boot; subscribing to that
 // callback caused TEST4 to rebuild the Home DOM continuously and steal clicks.
-document.addEventListener('keydown',e=>{if(!root||root.hidden)return;const ml=manualLayer();if(ml&&ml.classList.contains('open')){if(e.key==='Escape'){e.preventDefault();closeManual();return;}if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();setManualPage(manualPage+1);return;}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();setManualPage(manualPage-1);return;}}if(e.key==='Escape'&&root.querySelector('.mph-dialog-layer.open')){e.preventDefault();closeDialog();}});
+document.addEventListener('keydown',e=>{if(!root||root.hidden)return;const ml=manualLayer();if(ml&&ml.classList.contains('open')){if(e.key==='Escape'){e.preventDefault();closeManual();return;}if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();setManualPage(manualPage+1);return;}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();setManualPage(manualPage-1);return;}}if(e.key==='Escape'&&tutorialLayer){e.preventDefault();closeTutorial();return;}if(e.key==='Escape'&&root.querySelector('.mph-dialog-layer.open')){e.preventDefault();closeDialog();}});
 
 function bootHomeOnce(){
   if(bootHomeOnce.done)return;
