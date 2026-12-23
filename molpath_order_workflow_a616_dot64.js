@@ -135,7 +135,8 @@ const budgetFor=()=>{
  const b=activeCase.budget||{points_max:1050,sections_max:16,tat_goal:10};
  // The previously standalone TMB option is now PAN only. Normalize the expected valid IO path, not the general score algorithm.
  if(base()==='MTB_IO_001')return {...b,points_max:Math.max(b.points_max,1100),sections_max:Math.max(b.sections_max,12),tat_goal:Math.max(b.tat_goal,9)};
- return b;
+ const goal=window.MolPathScore72?.resourceTatGoal?.(base(),b.tat_goal)||b.tat_goal;
+ return goal===b.tat_goal?b:{...b,tat_goal:goal};
 };
 const withBudget=fn=>{if(!own())return fn();const c=activeCase,b=budgetFor();if(b===c.budget)return fn();try{activeCase={...c,budget:b};return fn();}finally{activeCase=c;}};
 const oldScore=patientScore;patientScore=function(){return withBudget(()=>oldScore.apply(this,arguments));};
