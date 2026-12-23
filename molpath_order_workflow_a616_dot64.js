@@ -202,7 +202,7 @@ function preview(){
 function append(html,part){const i=html.lastIndexOf('</section>');return i>=0?html.slice(0,i)+part+html.slice(i):html+part;}
 renderContent=function(){
  if(!patient())return oldContent.apply(this,arguments);
- if(inOrder())return orderHtml();
+ if(inOrder()){const h=orderHtml();return window.MolPathEnglish74?.html(h)??h;}
  const m=own();if(m&&state.step!=='reasoning'&&state.step!=='reasoning_follow')sync(m,false);
  let html=withBudget(()=>oldContent.apply(this,arguments));
  if(typeof html!=='string')return html;
