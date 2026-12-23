@@ -113,7 +113,7 @@ function finalFilteredCases(){
       const txt=[c.id,c.base_id,c.title,c.short,c.mode,c.logic,c.difficulty,m.difficulty,m.length_class,m.status,m.review_flag,m.subdomain,...(Array.isArray(c.tags)?c.tags:[])].join(' ').toLowerCase();
       let d=String(m.difficulty||c.difficulty||'').toLowerCase().replaceAll('–','_').replaceAll('-','_').replace(/\s+/g,'_');
       try{if(typeof v15DifficultySlug==='function')d=v15DifficultySlug(c)}catch(_){}
-      return (mode==='all'||c.mode===mode)&&(diff==='all'||d===diff)&&(!q||txt.includes(q));
+      return (mode==='all'||c.mode===mode)&&(diff==='all'||d===diff)&&(!q||txt.includes(q)||window.MolPathCaseKeywords76?.matches(c,q));
     });
   }catch(_){}
 
