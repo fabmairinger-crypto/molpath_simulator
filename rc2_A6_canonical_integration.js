@@ -72,16 +72,18 @@ const z12WriterDisabled=root.MolPathZ12MetadataWriterDisabledA6===true;
 
 const courseIds=new Set();COURSES_V16.forEach(c=>(c&&Array.isArray(c.cases)?c.cases:[]).forEach(id=>courseIds.add(String(id))));
 const signatureCount=cases.filter(c=>c&&c.signature_case===true).length;
+const extensionCount=root.MolPathComplexExtension66?.ids.length||0;
+const courseCount=extensionCount?1:0;
 const checks={
-  cases91:cases.length===91&&new Set(cases.map(c=>String(c.id))).size===91,
-  deep91:DEEP_DIVE_CASES_V17.length===91&&countKeys(DEEP_DIVE_MAP_V17)===91,
-  v15Meta91:countKeys(V15_META_MAP)===91,
-  v15Gate91:countKeys(V15_GATE_MAP)===91,
-  v15Cap91:countKeys(V15_CAP_MAP)===91,
-  v15Method91:countKeys(V15_METHOD_RULE_MAP)===91,
-  courses5:COURSES_V16.length===5,
-  courseCases23:courseIds.size===23,
-  signature30BeforeFinalFreeze:signatureCount===30,
+  cases91:cases.length===91+extensionCount&&new Set(cases.map(c=>String(c.id))).size===91+extensionCount,
+  deep91:DEEP_DIVE_CASES_V17.length===91+extensionCount&&countKeys(DEEP_DIVE_MAP_V17)===91+extensionCount,
+  v15Meta91:countKeys(V15_META_MAP)===91+extensionCount,
+  v15Gate91:countKeys(V15_GATE_MAP)===91+extensionCount,
+  v15Cap91:countKeys(V15_CAP_MAP)===91+extensionCount,
+  v15Method91:countKeys(V15_METHOD_RULE_MAP)===91+extensionCount,
+  courses5:COURSES_V16.length===5+courseCount,
+  courseCases23:courseIds.size===23+extensionCount,
+  signature30BeforeFinalFreeze:signatureCount===30+extensionCount,
   z12WriterDisabled:z12WriterDisabled,
   z12LegacyTableRemoved:(typeof V240Z12_META==='undefined'),
   methodFocusCanonical:!!(root.MolPathMethodFocusRegistry&&root.MolPathCanonicalMethodFocusA5&&eq(root.MolPathMethodFocusRegistry.registry,root.MolPathCanonicalMethodFocusA5.registry)),
