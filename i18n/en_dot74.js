@@ -1773,7 +1773,7 @@ root.MolPathTextCatalog73.registerLocale('en',entries);
  * the isolated Expert renderers and their printable reports. */
 const active=()=>root.MolPathI18n?.currentLang?.()==='en';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function decode(s){return String(s).replace(/&(?:amp|lt|gt|quot|apos|nbsp|#39|#160|#x27);/g,m=>({'&amp;':'&','&lt;':'<','&gt;':'>','&quot;':'"','&apos;':"'",'&#39;':"'",'&#x27;':"'",'&nbsp;':'\u00a0','&#160;':'\u00a0'}[m]||m))}
+function decode(s){return String(s).replace(/&(?:amp|lt|gt|quot|apos|nbsp|#39|#039|#160|#x27);/g,m=>({'&amp;':'&','&lt;':'<','&gt;':'>','&quot;':'"','&apos;':"'",'&#39;':"'",'&#039;':"'",'&#x27;':"'",'&nbsp;':'\u00a0','&#160;':'\u00a0'}[m]||m))}
 function display(source){
  if(!active()||typeof source!=='string')return source;
  const existing=root.MolPathTextCatalog73.text(source,'en');if(existing!==source)return existing;
