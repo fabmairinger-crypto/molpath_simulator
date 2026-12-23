@@ -50,6 +50,8 @@ function tr(s,lang,node){
   if(!s)return s;
   lang=languageRegistry.normalize(lang);
   if(lang===languageRegistry.source)return s;
+  const localized=window.MolPathTextCatalog73?.resolveSource(s,lang);
+  if(localized!==undefined)return localized;
   const d=DICT[lang]||{};
   let legacyValue;
   try{
@@ -220,7 +222,7 @@ function startObserver(){
   resumeObserver();
   window.MolPathI18nObserver=mutationObserver;
 }
-window.MolPathI18n={version:VERSION,languages:LANGS,languageRegistry,localeRegistry,setLang,apply:scheduleApply,applyNow:apply,translate:tr,dict:DICT,currentLang,sourceLanguage:languageRegistry.source};
+window.MolPathI18n={version:VERSION,languages:LANGS,languageRegistry,localeRegistry,setLang,apply:scheduleApply,applyNow:apply,translate:tr,dict:DICT,currentLang,getLang:currentLang,translatePair:(source,english,lang=currentLang())=>window.MolPathTextCatalog73?.pair(source,english,lang)??(languageRegistry.normalize(lang)===languageRegistry.source?source:english||source),sourceLanguage:languageRegistry.source};
 function boot(){setLang(currentLang());startObserver();}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
 })();

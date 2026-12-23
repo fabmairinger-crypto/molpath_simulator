@@ -106,15 +106,17 @@ root.MolPathCompatibilityA5=Object.freeze({version:VERSION,build,install});
 const presentationProviders=new Map();
 const presentationRoots=new WeakMap();
 const presentationProtected=new Set(['id','case_id','base_id','version','mode','logic','difficulty','difficulty_label','case_type','length_class','estimated_time_min','estimated_minutes','estimated_minutes_deep','case_status','status','review_flag','review_priority','met_addon_type','tags','test_any','tests','suggest','allowed_tests','bad_tests','optimal_tests','acceptable_alternatives','result_truth','signature_case','course_case','course_ids','deep_dive','is_signature_case','method_filter_eligible','method_focus_domains','method_issue_types','correct','correct_option_ids','answer_key','answer_key_status','kind','type','class','position','question_types','score','budget','score_domain','target_course','domain','subdomain','domains','issues','assets','src']);
-let presentationData=null,presentationLang='',presentationViews={};
+let presentationData=null,presentationLang='',presentationRevision=-1,presentationViews={};
 function displayLang(){
   let l='de';try{l=(document.body&&document.body.getAttribute('data-molpath-lang'))||localStorage.getItem('molpath_lang')||'de'}catch(_){}
   return root.MolPathLanguageRegistry?root.MolPathLanguageRegistry.normalize(l):l;
 }
 function displayReady(){return !!presentationData}
-function ensureDisplayLanguage(){const l=displayLang();if(l!==presentationLang){presentationLang=l;presentationViews={}}return l}
+function ensureDisplayLanguage(){const l=displayLang(),rev=root.MolPathTextCatalog73?.revision?.(l)||0;if(l!==presentationLang||rev!==presentationRevision){presentationLang=l;presentationRevision=rev;presentationViews={}}return l}
 function translateDisplayString(s,l){
   if(l==='de')return s;
+  const localized=root.MolPathTextCatalog73?.resolveSource(s,l);
+  if(localized!==undefined)return localized;
   const dict=root.MolPathI18n&&root.MolPathI18n.dict&&root.MolPathI18n.dict[l];
   return dict&&typeof dict[s]==='string'?dict[s]:s;
 }
@@ -175,7 +177,7 @@ function mergeDisplayStrings(target,source,localized,key=''){
 function configureDisplay(data){
   presentationData={case:Object.fromEntries(data.cases.map(c=>[c.id,c])),meta:data.meta,gate:data.gate,deep:data.deep};
   for(const kind of Object.keys(presentationData))Object.entries(presentationData[kind]).forEach(([id,src])=>presentationRoots.set(src,{kind,id}));
-  presentationLang='';presentationViews={};
+  presentationLang='';presentationRevision=-1;presentationViews={};
 }
 root.MolPathPresentationA6=Object.freeze({
   get ready(){return displayReady()},
