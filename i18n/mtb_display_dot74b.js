@@ -23,13 +23,13 @@ if(typeof v18bShell==='function'){
  v18bShell=function(){const h=html(shell.apply(this,arguments));return localizedReportLocale()?localizedDocument(h):own()&&lang()==='en'?h.replace('<html lang="de">','<html lang="en">'):h;};
 }
 
-function localizedReportLocale(){return lang()==='el'||lang()==='es'||lang()==='fr'||lang()==='ru'||lang()==='tr'||lang()==='ar';}
+function localizedReportLocale(){return lang()==='el'||lang()==='es'||lang()==='fr'||lang()==='ru'||lang()==='tr'||lang()==='ar'||lang()==='fa';}
 function localizedDocument(h){
- return typeof h==='string'?h.replace(/<html(?:\s+lang=["']de["'])?>/i,'<html lang="'+lang()+'"'+(lang()==='ar'?' dir="rtl"':'')+'>'):h;
+ return typeof h==='string'?h.replace(/<html(?:\s+lang=["']de["'])?>/i,'<html lang="'+lang()+'"'+((lang()==='ar'||lang()==='fa')?' dir="rtl"':'')+'>'):h;
 }
 const english74=root.MolPathEnglish74;
 if(english74&&typeof english74.html==='function'){
- const localize=s=>{const t=root.MolPathI18n?.translate(s,lang())??s;return (lang()==='es'||lang()==='fr'||lang()==='ru'||lang()==='tr'||lang()==='ar')&&typeof s==='string'&&t===s?(root.MolPathLocaleDisplay78?.[lang()]?.(s)??s):t;};
+ const localize=s=>{const t=root.MolPathI18n?.translate(s,lang())??s;return (lang()==='es'||lang()==='fr'||lang()==='ru'||lang()==='tr'||lang()==='ar'||lang()==='fa')&&typeof s==='string'&&t===s?(root.MolPathLocaleDisplay78?.[lang()]?.(s)??s):t;};
  root.MolPathEnglish74=Object.freeze({...english74,
   display(s){return localizedReportLocale()&&typeof s==='string'?localize(s):english74.display(s)},
   html(h,translator){return localizedReportLocale()&&typeof translator!=='function'?localizedDocument(english74.html(h,localize)):english74.html(h,translator)}
