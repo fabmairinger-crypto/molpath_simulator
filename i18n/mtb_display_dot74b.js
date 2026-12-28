@@ -16,31 +16,32 @@ function install74c(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install74c,{once:true});else install74c();
 if(typeof v18DocumentShell==='function'){
  const shell=v18DocumentShell;
- v18DocumentShell=function(){const h=html(shell.apply(this,arguments));return lang()==='el'?greekDocument(h):own()&&lang()==='en'?h.replace('<html lang="de">','<html lang="en">'):h;};
+ v18DocumentShell=function(){const h=html(shell.apply(this,arguments));return localizedReportLocale()?localizedDocument(h):own()&&lang()==='en'?h.replace('<html lang="de">','<html lang="en">'):h;};
 }
 if(typeof v18bShell==='function'){
  const shell=v18bShell;
- v18bShell=function(){const h=html(shell.apply(this,arguments));return lang()==='el'?greekDocument(h):own()&&lang()==='en'?h.replace('<html lang="de">','<html lang="en">'):h;};
+ v18bShell=function(){const h=html(shell.apply(this,arguments));return localizedReportLocale()?localizedDocument(h):own()&&lang()==='en'?h.replace('<html lang="de">','<html lang="en">'):h;};
 }
 
-function greekDocument(h){
- return typeof h==='string'?h.replace(/<html(?:\s+lang=["']de["'])?>/i,'<html lang="el">'):h;
+function localizedReportLocale(){return lang()==='el'||lang()==='es';}
+function localizedDocument(h){
+ return typeof h==='string'?h.replace(/<html(?:\s+lang=["']de["'])?>/i,'<html lang="'+lang()+'">'):h;
 }
 const english74=root.MolPathEnglish74;
 if(english74&&typeof english74.html==='function'){
- const greek=s=>root.MolPathI18n?.translate(s,'el')??s;
+ const localize=s=>{const t=root.MolPathI18n?.translate(s,lang())??s;return lang()==='es'&&typeof s==='string'&&t===s?(root.MolPathLocaleDisplay78?.es?.(s)??s):t;};
  root.MolPathEnglish74=Object.freeze({...english74,
-  display(s){return lang()==='el'&&typeof s==='string'?greek(s):english74.display(s)},
-  html(h,translator){return lang()==='el'&&typeof translator!=='function'?greekDocument(english74.html(h,greek)):english74.html(h,translator)}
+  display(s){return localizedReportLocale()&&typeof s==='string'?localize(s):english74.display(s)},
+  html(h,translator){return localizedReportLocale()&&typeof translator!=='function'?localizedDocument(english74.html(h,localize)):english74.html(h,translator)}
  });
 }
 if(typeof v16CourseReportHtml==='function'){
  const original=v16CourseReportHtml;
- v16CourseReportHtml=function(){const h=original.apply(this,arguments);return lang()==='el'?greekDocument(html(h)):h;};
+ v16CourseReportHtml=function(){const h=original.apply(this,arguments);return localizedReportLocale()?localizedDocument(html(h)):h;};
 }
 if(typeof v18bCourseReportHtml==='function'){
  const original=v18bCourseReportHtml;
- v18bCourseReportHtml=function(){const h=original.apply(this,arguments);return lang()==='el'?greekDocument(html(h)):h;};
+ v18bCourseReportHtml=function(){const h=original.apply(this,arguments);return localizedReportLocale()?localizedDocument(html(h)):h;};
 }
 
 root.MolPathMTBEnglish74b=Object.freeze({reviewed:[...reviewed]});
