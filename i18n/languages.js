@@ -15,7 +15,8 @@ const DEFINITIONS=[
   {code:'fa',label:'فارسی',flag:'🇮🇷',dir:'rtl',file:'fa.js',aliases:['fa-IR']},
   {code:'uk',label:'Українська',flag:'🇺🇦',dir:'ltr',file:'uk.js',aliases:['uk-UA']},
   {code:'ja',label:'日本語',flag:'🇯🇵',dir:'ltr',file:'ja.js',aliases:['ja-JP']},
-  {code:'ko',label:'한국어',flag:'🇰🇷',dir:'ltr',file:'ko.js',aliases:['ko-KR']}
+  {code:'ko',label:'한국어',flag:'🇰🇷',dir:'ltr',file:'ko.js',aliases:['ko-KR']},
+  {code:'zh',label:'简体中文',flag:'🇨🇳',dir:'ltr',file:'zh.js',aliases:['zh-CN','zh-Hans','zh-SG']}
 ];
 const defs=new Map();
 const aliases=new Map();
