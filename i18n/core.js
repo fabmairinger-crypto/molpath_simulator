@@ -86,7 +86,8 @@ const FLAG_SVG={
   ar:'<svg viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#006c35"/><path d="M5 6.1h14M7 9.7h10" stroke="#fff" stroke-width="1.15" stroke-linecap="round"/><path d="M8 11.7h9" stroke="#fff" stroke-width=".8" stroke-linecap="round"/></svg>',
   fa:'<svg viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="5.33" fill="#239f40"/><rect y="5.33" width="24" height="5.34" fill="#fff"/><rect y="10.67" width="24" height="5.33" fill="#da0000"/><circle cx="12" cy="8" r="1.7" fill="#da0000"/><path d="M12 6.3v3.4M10.5 8h3" stroke="#fff" stroke-width=".45"/></svg>',
   uk:'<svg viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="8" y="0" fill="#0057b7"/><rect width="24" height="8" y="8" fill="#ffd700"/></svg>',
-  ja:'<svg viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#fff"/><circle cx="12" cy="8" r="4.7" fill="#bc002d"/></svg>'
+  ja:'<svg viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#fff"/><circle cx="12" cy="8" r="4.7" fill="#bc002d"/></svg>',
+  ko:'<svg viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#fff"/><g transform="rotate(34 12 8)"><circle cx="12" cy="8" r="4" fill="#cd2e3a"/><path d="M8 8a4 4 0 0 0 8 0 2 2 0 0 1-4 0 2 2 0 0 0-4 0" fill="#0047a0"/></g><g stroke="#111" stroke-width=".8" transform="rotate(-55 5 4)"><path d="M2 3h6M2 4.5h6M2 6h6"/></g><g stroke="#111" stroke-width=".8" transform="rotate(55 19 4)"><path d="M16 3h6M16 4.5h2.5m1 0h2.5M16 6h6"/></g><g stroke="#111" stroke-width=".8" transform="rotate(55 5 12)"><path d="M2 10.5h2.5m1 0h2.5M2 12h6M2 13.5h2.5m1 0h2.5"/></g><g stroke="#111" stroke-width=".8" transform="rotate(-55 19 12)"><path d="M16 10.5h2.5m1 0h2.5M16 12h2.5m1 0h2.5M16 13.5h2.5m1 0h2.5"/></g></svg>'
 };
 function ensureFlagPickerStyles(){
   if(document.getElementById('mpFlagLangPickerStyle'))return;
