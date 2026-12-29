@@ -23,13 +23,13 @@ if(typeof v18bShell==='function'){
  v18bShell=function(){const h=html(shell.apply(this,arguments));return localizedReportLocale()?localizedDocument(h):own()&&lang()==='en'?h.replace('<html lang="de">','<html lang="en">'):h;};
 }
 
-function localizedReportLocale(){return lang()==='el'||lang()==='es'||lang()==='fr'||lang()==='ru'||lang()==='tr'||lang()==='ar'||lang()==='fa'||lang()==='uk';}
+function localizedReportLocale(){return lang()==='el'||lang()==='es'||lang()==='fr'||lang()==='ru'||lang()==='tr'||lang()==='ar'||lang()==='fa'||lang()==='uk'||lang()==='ja';}
 function localizedDocument(h){
  return typeof h==='string'?h.replace(/<html(?:\s+lang=["']de["'])?>/i,'<html lang="'+lang()+'"'+((lang()==='ar'||lang()==='fa')?' dir="rtl"':'')+'>'):h;
 }
 const english74=root.MolPathEnglish74;
 if(english74&&typeof english74.html==='function'){
- const localize=s=>{const t=root.MolPathI18n?.translate(s,lang())??s;return (lang()==='es'||lang()==='fr'||lang()==='ru'||lang()==='tr'||lang()==='ar'||lang()==='fa'||lang()==='uk')&&typeof s==='string'&&t===s?(root.MolPathLocaleDisplay78?.[lang()]?.(s)??s):t;};
+ const localize=s=>{const t=root.MolPathI18n?.translate(s,lang())??s;return (lang()==='es'||lang()==='fr'||lang()==='ru'||lang()==='tr'||lang()==='ar'||lang()==='fa'||lang()==='uk'||lang()==='ja')&&typeof s==='string'&&t===s?(root.MolPathLocaleDisplay78?.[lang()]?.(s)??s):t;};
  root.MolPathEnglish74=Object.freeze({...english74,
   display(s){return localizedReportLocale()&&typeof s==='string'?localize(s):english74.display(s)},
   html(h,translator){return localizedReportLocale()&&typeof translator!=='function'?localizedDocument(english74.html(h,localize)):english74.html(h,translator)}
@@ -62,3 +62,12 @@ root.MolPathI18nAfterApply=function(locale){
  if(course){const raw=course.textContent;const value=raw.startsWith('Kurs · ')?'Курс · '+t(raw.slice(7)):t(raw);if(value!==raw)course.textContent=value}
 };
 })(window);
+
+/* DOT87: localise the Japanese legacy topbar without touching progress state. */
+(function(root){'use strict';const prior=root.MolPathI18nAfterApply;
+root.MolPathI18nAfterApply=function(locale){if(typeof prior==='function')prior.apply(this,arguments);if(locale!=='ja')return;
+const t=s=>root.MolPathI18n?.translate(s,'ja')??s;
+const mode=document.getElementById('v20bModePill'),course=document.getElementById('v20bCoursePill');
+if(mode){const raw=mode.textContent;const value=t(raw);if(value!==raw)mode.textContent=value}
+if(course){const raw=course.textContent;const value=raw.startsWith('Kurs · ')?'コース · '+t(raw.slice(7)):t(raw);if(value!==raw)course.textContent=value}
+};})(window);

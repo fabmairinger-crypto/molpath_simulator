@@ -13,7 +13,8 @@ const DEFINITIONS=[
   {code:'tr',label:'Türkçe',flag:'🇹🇷',dir:'ltr',file:'tr.js'},
   {code:'ar',label:'العربية',flag:'🇸🇦',dir:'rtl',file:'ar.js'},
   {code:'fa',label:'فارسی',flag:'🇮🇷',dir:'rtl',file:'fa.js',aliases:['fa-IR']},
-  {code:'uk',label:'Українська',flag:'🇺🇦',dir:'ltr',file:'uk.js',aliases:['uk-UA']}
+  {code:'uk',label:'Українська',flag:'🇺🇦',dir:'ltr',file:'uk.js',aliases:['uk-UA']},
+  {code:'ja',label:'日本語',flag:'🇯🇵',dir:'ltr',file:'ja.js',aliases:['ja-JP']}
 ];
 const defs=new Map();
 const aliases=new Map();
